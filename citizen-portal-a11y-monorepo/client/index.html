@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Service Issue Tracker</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #212529;
+      background: #ffffff;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      padding: 0.5rem 1rem;
+      background: #0b5ed7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      position: static;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #0b5ed7;
+      outline-offset: 2px;
+    }
+    .subtitle {
+      color: #495057;
+      margin-top: -0.5rem;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.55rem;
+      border: 1px solid #495057;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    button {
+      background: #0b5ed7;
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #094db1;
+    }
+    #status {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #146c43;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Citizen Service Issue Tracker</h1>
+    <p class="subtitle">Report accessibility or website issues using keyboard-friendly controls.</p>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Log an Issue</h2>
+      <form id="feedback-form">
+        <div class="field">
+          <label for="title">Issue Title</label>
+          <input id="title" name="title" type="text" required />
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="accessibility">Accessibility</option>
+            <option value="architecture">Architecture</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" required></textarea>
+        </div>
+
+        <button type="submit">Submit Issue</button>
+      </form>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
